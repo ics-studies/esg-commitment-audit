@@ -1,65 +1,50 @@
-# ICS Audit Tools v0.6.3 - extraction and evidence repair
+# ESG Commitment Audit v0.6.3
 
-This release hardens ESG commitment extraction and source-linked evidence
-aggregation. It does not change the report schema, AI policy controls,
-commercial plans, prices, quotas, seats or refund terms.
+Version `0.6.3` hardens commitment extraction and source-linked evidence
+aggregation in long ESG and climate reports.
 
-## ESG Commitment Audit
+## What changed
 
 - Reconstructs PDF tables by row and column geometry so target and progress
   values remain attached to the correct commitment.
-- Keeps commitment-level evidence on the same page as the commitment and
-  prevents report-wide boilerplate from becoming proof for an individual
-  promise.
-- Filters historical ranges, achieved-outcome statements, definitions and
-  footnotes that are not forward-looking commitments.
-- Deduplicates commitments by goal, scope and target period while retaining
-  compatible metadata.
-- Recovers target years from nearby chart markers when the prose omits a year.
-- Supports percentages above 100%, including net-positive replenishment goals.
+- Keeps commitment-level evidence on the commitment page and prevents
+  report-wide boilerplate from proving an individual promise.
+- Filters historical ranges, achieved outcomes, definitions and footnotes.
+- Deduplicates by goal, scope and target period while retaining compatible
+  metadata.
+- Recovers target years from nearby chart markers and supports percentages
+  above 100%.
 - Propagates rotated-text warnings into machine-readable `parse_warnings`.
 
-The methodology version is `CRV-ESG-structure-v0.2`; the ESG rule pack is
-`0.3.0`.
-
-## AI Alignment Revisability Audit
-
-The AI policy controls, report format and hosted review workflow are unchanged.
-Version `0.6.3` keeps the two independently installable plugins on the same
-audited MCP/API runtime revision.
+The methodology version is `CRV-ESG-structure-v0.2`; the rule pack is `0.3.0`.
 
 ## Validation
-
-The final regression run covers the Microsoft 2026 sustainability report and
-the Google 2022 holdout sample:
 
 | Sample | Commitments | Precision | Target recall | Duplicates | False positives |
 |---|---:|---:|---:|---:|---:|
 | Microsoft 2026 | 12 | 100% | 100% | 0 | 0 |
 | Google 2022 holdout | 21 | 100% | 100% | 0 | 0 |
 
-The Microsoft sample propagated all six rotated-text warnings. The Google
-sample contained no rotated-text warnings.
+The Microsoft sample retained all six rotated-text warnings. The Google sample
+contained none. Neither sample produced report-wide boilerplate evidence.
 
 ## Install
-
-AI:
-
-```powershell
-codex plugin marketplace add ics-studies/ai-alignment-revisability-audit --ref main
-codex plugin add ai-alignment-revisability-audit@ics-studies-ai-audit
-```
-
-ESG:
 
 ```powershell
 codex plugin marketplace add ics-studies/esg-commitment-audit --ref main
 codex plugin add esg-commitment-audit@ics-studies-esg-audit
+$env:ICS_AUDIT_API_KEY = "<ESG API key>"
 ```
 
-## Claims boundary
+## Release artifact
 
-These products review written governance and commitment structure plus
-submitted evidence. They do not certify AI safety, alignment, legal
-compliance, assurance, environmental performance or the truth of an
-organisation's claims.
+`esg-commitment-audit-0.6.3-plugin.zip`
+
+SHA-256:
+`bdbafc3bb5b84da06e63902b0731205e7e3f15e73c01d407cc91eb8c24f641a0`
+
+## Product boundary
+
+The audit reviews written commitments and source evidence. It does not verify
+emissions, decide greenwashing, certify reporting compliance or replace
+assurance, legal or investment advice.
