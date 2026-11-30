@@ -1,27 +1,14 @@
-# ESG Commitment Audit v0.6.4
+# ESG Commitment Audit v0.6.5
 
-Version `0.6.4` is a coordinated shared-runtime release. The ESG extraction
-rules introduced in `0.6.3` are unchanged, including:
+Version 0.6.5 adds direct HTML/HTM ingestion, page and paragraph reconstruction,
+HTML/DOCX/PDF target-table reconstruction and report-suite section
+responsibility inference.
 
-- layout-aware PDF table reconstruction;
-- commitment-level page evidence;
-- scope-aware deduplication;
-- target-year recovery; and
-- historical and boilerplate filtering.
+It filters contents pages, running headers, quotations, historical cases,
+external laws, NDC/SDG targets, shared governance, reporting indexes and
+cross-document references. Cross-section and recurring-target deduplication
+now runs until stable.
 
-The methodology remains `CRV-ESG-structure-v0.2`; the rule pack remains
-`0.3.0`.
-
-## Install
-
-```powershell
-codex plugin marketplace add ics-studies/esg-commitment-audit --ref main
-codex plugin add esg-commitment-audit@ics-studies-esg-audit
-$env:ICS_AUDIT_API_KEY = "<ESG API key>"
-```
-
-## Compatibility
-
-The report schema, prices, quotas, seats, refund terms and evidence rules are
-unchanged. This release aligns the independently installed ESG plugin with the
-shared MCP/API version used by the AI product.
+The five-report gate passes at 35/35 candidates, 100% precision and 0%
+duplicate rate. The final unseen Vornado 2020 holdout passes at 100% precision
+and 0% duplicate rate.
