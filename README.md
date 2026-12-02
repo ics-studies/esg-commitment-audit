@@ -6,6 +6,8 @@
 
 **Trace every sustainability promise back to its source.**
 
+[![M8ven Verified](https://m8ven.ai/badge/mcp/ics-studies/esg-commitment-audit?variant=verified)](https://m8ven.ai/mcp/ics-studies/esg-commitment-audit?s=readme)
+
 ESG Commitment Audit converts long ESG and climate reports into a source-linked
 evidence matrix. It identifies what an organization promised, locates the
 supporting text and tests whether the commitment can be observed, assigned and
