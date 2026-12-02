@@ -64,6 +64,17 @@ codex plugin add esg-commitment-audit@ics-studies-esg-audit
 $env:ICS_AUDIT_API_KEY = "<ESG API key>"
 ```
 
+Run the public MCP interface tests with:
+
+```powershell
+npm test
+```
+
+The hosted `audit_document` and `audit_text` tools explicitly declare their
+interaction behavior: they are non-destructive, non-read-only, non-idempotent
+and open-world because each successful call submits content to the hosted API
+and creates a new audit job.
+
 Example prompt:
 
 ```text
