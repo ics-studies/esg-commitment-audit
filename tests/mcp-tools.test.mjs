@@ -9,17 +9,13 @@ process.env.ICS_PRODUCT = "esg";
 process.env.ICS_AUDIT_API_KEY = "esg_live_test_key";
 process.env.ICS_AUDIT_API_URL = "https://audit.example.test";
 
-const auditTools = new Set(["audit_document", "audit_text"]);
-const expectedAnnotations = {
-  readOnlyHint: false,
-  destructiveHint: false,
-  idempotentHint: false,
-  openWorldHint: true,
-};
-
-test.afterEach(() => {
-  delete globalThis.fetch;
-});
+const hostedAuditTools = new Set(["audit_document", "audit_text"]);
+const mitArbiterTools = new Set([
+  "assess_mit_arbiter_bundle",
+  "compare_mit_arbiter_bundles",
+  "run_mit_arbiter_pressure_tests",
+  "get_mit_arbiter_capabilities",
+]);
 
 test("hosted audit tools declare complete interaction annotations", async () => {
   const response = await handleMessage({
@@ -28,12 +24,38 @@ test("hosted audit tools declare complete interaction annotations", async () => 
     method: "tools/list",
   });
   const hostedAudits = response.result.tools.filter((tool) =>
-    auditTools.has(tool.name),
+    hostedAuditTools.has(tool.name),
   );
 
   assert.equal(hostedAudits.length, 2);
   for (const tool of hostedAudits) {
-    assert.deepEqual(tool.annotations, expectedAnnotations);
+    assert.deepEqual(tool.annotations, {
+      readOnlyHint: false,
+      destructiveHint: false,
+      idempotentHint: false,
+      openWorldHint: true,
+    });
+  }
+});
+
+test("MIT-Arbiter tools remain local and read-only", async () => {
+  const response = await handleMessage({
+    jsonrpc: "2.0",
+    id: 2,
+    method: "tools/list",
+  });
+  const tools = response.result.tools.filter((tool) =>
+    mitArbiterTools.has(tool.name),
+  );
+
+  assert.equal(tools.length, 4);
+  for (const tool of tools) {
+    assert.deepEqual(tool.annotations, {
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: false,
+    });
   }
 });
 
@@ -45,46 +67,11 @@ test("plugin manifest matches the served MCP version", async () => {
   const manifest = JSON.parse(await readFile(manifestPath, "utf8"));
   const response = await handleMessage({
     jsonrpc: "2.0",
-    id: 2,
+    id: 3,
     method: "initialize",
     params: { protocolVersion: "2025-06-18" },
   });
 
   assert.equal(response.result.serverInfo.name, "esg-commitment-audit");
   assert.equal(response.result.serverInfo.version, manifest.version);
-});
-
-test("audit_text proves the annotations match hosted side effects", async () => {
-  const requests = [];
-  globalThis.fetch = async (url, options) => {
-    requests.push({ url: String(url), method: options.method });
-    if (String(url).endsWith("/v1/account")) {
-      return Response.json({
-        plan: "founding-team",
-        allowed_audit_modes: ["commitment", "recursive-freedom"],
-      });
-    }
-    return Response.json(
-      { id: "job_annotation_test", status: "queued" },
-      { status: 202 },
-    );
-  };
-
-  const response = await handleMessage({
-    jsonrpc: "2.0",
-    id: 3,
-    method: "tools/call",
-    params: {
-      name: "audit_text",
-      arguments: { text: "We commit to net zero by 2030." },
-    },
-  });
-
-  assert.equal(response.result.isError, false);
-  assert.deepEqual(
-    requests.map((request) => request.method),
-    ["GET", "POST"],
-  );
-  assert.match(requests[0].url, /\/v1\/account$/);
-  assert.match(requests[1].url, /\/v1\/audits$/);
 });

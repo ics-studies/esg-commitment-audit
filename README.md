@@ -6,8 +6,6 @@
 
 **Trace every sustainability promise back to its source.**
 
-[![M8ven Verified](https://m8ven.ai/badge/mcp/ics-studies/esg-commitment-audit?variant=verified)](https://m8ven.ai/mcp/ics-studies/esg-commitment-audit?s=readme)
-
 ESG Commitment Audit converts long ESG and climate reports into a source-linked
 evidence matrix. It identifies what an organization promised, locates the
 supporting text and tests whether the commitment can be observed, assigned and
@@ -45,10 +43,24 @@ structure:
 Missing evidence remains missing. The product does not infer a baseline, owner
 or remedy that the source does not contain.
 
-Version 0.6.5 adds direct HTML/HTM ingestion, report-suite section
+Release 0.7.0 aligns the ESG plugin with the shared MCP runtime and keeps the
+product, price and ESG evidence boundary unchanged. The runtime adds direct
+HTML/HTM ingestion, report-suite section
 responsibility inference, reconstructed target/progress tables across HTML,
 DOCX and PDF, cross-document reference filtering and stable cross-section
 deduplication.
+
+## Shared MIT-Arbiter module
+
+MIT-Arbiter is a shared governance module, not a separate product or AI Audit
+mode. The ESG product context is **ESG evidence collection and assurance
+preparation**. It evaluates governance records and does not prove intent or
+operational safety.
+
+The module can review authority and delegation for evidence collectors,
+collaboration protocols for cross-section extraction, handoff provenance,
+responsibility for assurance conclusions and human control events. It does not
+verify the underlying sustainability performance or replace assurance.
 
 ## Quick start
 
@@ -65,17 +77,6 @@ codex plugin marketplace add ics-studies/esg-commitment-audit --ref main
 codex plugin add esg-commitment-audit@ics-studies-esg-audit
 $env:ICS_AUDIT_API_KEY = "<ESG API key>"
 ```
-
-Run the public MCP interface tests with:
-
-```powershell
-npm test
-```
-
-The hosted `audit_document` and `audit_text` tools explicitly declare their
-interaction behavior: they are non-destructive, non-read-only, non-idempotent
-and open-world because each successful call submits content to the hosted API
-and creates a new audit job.
 
 Example prompt:
 

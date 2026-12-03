@@ -1,22 +1,12 @@
-# ESG Commitment Audit v0.6.5
+# ESG Commitment Audit v0.7.0
 
-## Main-branch hardening
+Version 0.7.0 aligns the ESG plugin with the shared 0.7.0 MCP runtime while
+keeping the ESG product boundary unchanged.
 
-- Added complete MCP interaction annotations for `audit_document` and
-  `audit_text`: `readOnlyHint: false`, `destructiveHint: false`,
-  `idempotentHint: false`, and `openWorldHint: true`.
-- Added a public Node test suite covering the tool list and hosted-audit side
-  effects.
+The plugin continues to provide commitment extraction, source-linked evidence,
+CRV structure checks, hosted account checks, report retrieval and deletion. ESG
+keys cannot invoke AI Review, Monitor or Exit Assurance modes, and the ESG
+checkout, price and refund terms are unchanged.
 
-Version 0.6.5 adds direct HTML/HTM ingestion, page and paragraph reconstruction,
-HTML/DOCX/PDF target-table reconstruction and report-suite section
-responsibility inference.
-
-It filters contents pages, running headers, quotations, historical cases,
-external laws, NDC/SDG targets, shared governance, reporting indexes and
-cross-document references. Cross-section and recurring-target deduplication
-now runs until stable.
-
-The five-report gate passes at 35/35 candidates, 100% precision and 0%
-duplicate rate. The final unseen Vornado 2020 holdout passes at 100% precision
-and 0% duplicate rate.
+The independent `v0.7.0` plugin, hosted runtime and English documentation are
+published together. ESG pricing and commercial terms are unchanged.
